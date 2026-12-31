@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#101827" />
+  <title>Battle Rush — Arena</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Battle Rush — العب مع أصحابك" />
+  <meta property="og:description" content="اجمع الطاقة واكسب الجولة في 90 ثانية. من الموبايل أو الكمبيوتر، من غير تسجيل." />
+  <meta property="og:url" content="%SITE_URL%/" />
+  <meta property="og:image" content="%SITE_URL%/og.png" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">BR</span><div><strong>BATTLE RUSH</strong><small>ONLINE ARENA</small></div></div>
+      <div class="connection"><span id="connection-dot"></span><span id="connection-text">Connecting…</span></div>
+    </header>
+    <main>
+      <section id="lobby" class="panel">
+        <div class="eyebrow">REAL-TIME MULTIPLAYER</div>
+        <h1>Enter the <em>arena.</em></h1>
+        <p class="intro">Move, collect energy, and outscore the other players before the round ends.</p>
+        <label for="nickname">Your nickname</label>
+        <input id="nickname" maxlength="16" autocomplete="nickname" placeholder="Player" />
+        <div class="lobby-actions">
+          <button id="join-public" class="primary">Quick match <span>→</span></button>
+          <button id="join-private" class="secondary">Create private room</button>
+        </div>
+        <p id="lobby-message" class="hint">No account required for this prototype.</p>
+        <div class="howto"><b>How to play</b><span>WASD / arrow keys or the on-screen joystick.</span><span>Collect the glowing orbs. Avoid other players.</span></div>
+      </section>
+      <section id="game-wrap" class="game-wrap hidden">
+        <div class="game-hud">
+          <div><small>ROOM</small><strong id="room-code">----</strong></div>
+          <div><small>TIME LEFT</small><strong id="timer">90</strong></div>
+          <div><small>PLAYERS</small><strong id="player-count">1/8</strong></div>
+          <button id="leave-room" class="leave">Leave</button>
+        </div>
+        <button id="invite" class="secondary invite">Invite a friend</button>
+        <div id="game-container"></div>
+        <div class="mobile-controls">
+          <div id="joystick" class="joystick"><div id="stick" class="stick"></div></div>
+          <div class="mobile-help">MOVE</div>
+        </div>
+        <div class="bottom-hud"><div><small>YOUR SCORE</small><strong id="my-score">0</strong></div><div class="leaderboard"><small>LEADERBOARD</small><ol id="leaderboard"></ol></div></div>
+        <p class="game-note">Collect energy orbs • First to the top wins when the timer ends</p>
+      </section>
+    </main>
+    <footer>Prototype build · Be kind. Play fair.</footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
