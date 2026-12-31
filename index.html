@@ -50,6 +50,36 @@
     </main>
     <footer>Prototype build · Be kind. Play fair.</footer>
   </div>
+  <script>
+    /* Boot guard: turns a silent white screen into a readable message. */
+    (function () {
+      function show(msg) {
+        var b = document.getElementById('boot-msg');
+        if (!b) {
+          b = document.createElement('div');
+          b.id = 'boot-msg';
+          b.setAttribute('style', 'position:fixed;inset:0;z-index:9999;background:#0b1220;color:#eaf3ff;font:14px/1.5 system-ui,-apple-system,sans-serif;padding:24px;overflow:auto');
+          (document.body || document.documentElement).appendChild(b);
+        }
+        b.innerHTML = '<h2 style="font-size:18px;margin:0 0 10px;color:#eaf3ff">Battle Rush could not start</h2>'
+          + '<p id="boot-msg-detail" style="margin:0 0 10px;color:#9fb3cc;word-break:break-word"></p>'
+          + '<p id="boot-msg-ua" style="margin:0;color:#6f8299;font-size:12px"></p>';
+        document.getElementById('boot-msg-detail').textContent = String(msg || 'Unknown error');
+        document.getElementById('boot-msg-ua').textContent = navigator.userAgent;
+        b.style.display = 'block';
+      }
+      window.addEventListener('error', function (e) {
+        if (e && e.target && e.target.tagName === 'SCRIPT') { show('The game script failed to load: ' + (e.target.src || '')); return; }
+        if (e && (e.message || e.error)) show((e.message || String(e.error)) + (e.lineno ? ' (line ' + e.lineno + ')' : ''));
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        show('Promise rejected: ' + ((e.reason && (e.reason.message || e.reason)) || 'unknown'));
+      });
+      setTimeout(function () {
+        if (!window.__BR_BOOTED__) show('The game script did not start within 12 seconds. That usually means this browser is too old for it, or the script did not download.');
+      }, 12000);
+    })();
+  </script>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
