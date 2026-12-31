@@ -2,6 +2,9 @@ import Phaser from 'phaser';
 import { Client, Room, getStateCallbacks } from 'colyseus.js';
 import './style.css';
 
+// Signals the boot guard in index.html that the bundle parsed and ran.
+(window as any).__BR_BOOTED__ = true;
+
 // In development the game server runs on port 2567; once built, it is the same address as the page.
 const SERVER_URL = import.meta.env.VITE_SERVER_URL || `${location.protocol === 'https:' ? 'wss' : 'ws'}://${import.meta.env.DEV ? `${location.hostname}:2567` : location.host}`;
 const client = new Client(SERVER_URL);
